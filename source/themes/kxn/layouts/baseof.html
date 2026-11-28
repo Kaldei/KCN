@@ -5,41 +5,39 @@
     {{- partial "head.html" . }}
 </head>
 
-<body class=" layout-sidenav-fixed layout-sidenav-both" id="top">
+<body id="top">
     {{- partial "theme-init.html" . }}
 
     {{- partialCached "header.html" . .Page }}
 
-    <main class="">
+    <main>
 
-        {{- /* Left side nav: branding and profile links */}}
-        <div id="example-sidenav" class="sidenav sidenav-fixed bd-r-solid bd-2">
-            <div class="my-auto text-center grix center">
-                <img class="rounded-4 shadow-1" src="/images/logo.png" style="width: 60%; height: auto;" alt="Logo" />
-                <div class="h1" style="font-weight: bold;">{{ site.Params.acronym }}</div>
-                <div class="sidenav-header"></div>
-                <p class="font-s2">Kaldei's {{ site.Params.topic }} Notes</p>
+        {{- /* Left panel: logo, site name and profile links */}}
+        <aside class="sidenav sidenav-left">
+            <div class="sidenav-brand">
+                <img class="sidenav-logo" src="/images/logo.png" alt="Logo" />
+                <div class="sidenav-title">{{ site.Params.acronym }}</div>
+                <div class="sidenav-divider"></div>
+                <p class="sidenav-subtitle">Kaldei's {{ site.Params.topic }} Notes</p>
 
-                <div class="grix xs5 center gutter-xs7 pt-3">
-                    <a class="pos-xs2" href="https://www.kaldei.xyz/" title="Main Website">
-                        {{- partial "icon.html" (dict "name" "home" "class" "font-s4") -}}
+                <div class="sidenav-links">
+                    <a href="https://www.kaldei.xyz/" title="Main Website">
+                        {{- partial "icon.html" (dict "name" "home") -}}
                     </a>
-                    <a class="pos-xs3" href="https://github.com/Kaldei" title="GitHub Profile" target="_blank"
-                        rel="noopener">
-                        {{- partial "icon.html" (dict "name" "github" "class" "font-s4") -}}
+                    <a href="https://github.com/Kaldei" title="GitHub Profile" target="_blank" rel="noopener">
+                        {{- partial "icon.html" (dict "name" "github") -}}
                     </a>
-                    <a class="pos-xs4" href="https://www.root-me.org/Kaldei" title="RootMe Profile" target="_blank"
-                        rel="noopener">
-                        {{- partial "icon.html" (dict "name" "skull" "class" "font-s4") -}}
+                    <a href="https://www.root-me.org/Kaldei" title="RootMe Profile" target="_blank" rel="noopener">
+                        {{- partial "icon.html" (dict "name" "skull") -}}
                     </a>
                 </div>
             </div>
-        </div>
+        </aside>
 
-        {{- /* Right side nav: page outline, filled by scrollspy.js */}}
-        <div id="scrollspy-sidenav" class="sidenav sidenav-right sidenav-fixed white">
-            <div class="scrollspy d-flex my-auto fx-col text-grey" id="scrollspy-auto"></div>
-        </div>
+        {{- /* Right panel: page outline, filled by main.js */}}
+        <aside class="sidenav sidenav-right">
+            <nav class="outline" id="scrollspy-auto"></nav>
+        </aside>
 
         <div class="container">
             {{- block "main" . }}{{ end }}

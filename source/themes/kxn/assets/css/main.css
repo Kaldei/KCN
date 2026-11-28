@@ -1,0 +1,1130 @@
+/*
+  kxn theme stylesheet.
+
+  Derived from PaperMod (MIT, Copyright (c) 2020 nanxiaobei and adityatelange,
+  Copyright (c) 2021-2022 adityatelange) and Axentix (MIT, Axel SIMONET &
+  Vincent LEVEQUE), with modern-normalize (MIT, Sindre Sorhus).
+
+  Sections:
+    1. Colours and sizes
+    2. Base elements
+    3. Page layout (header, two side panels, content, footer)
+    4. Left panel: logo, site name, profile links
+    5. Right panel: page outline
+    6. Top bar: site title, theme toggle, menu
+    7. Cards (lists, home page, About page) and pagination
+    8. Page content (headings, text, tables, images)
+    9. Code (inline code, code blocks, copy button)
+   10. Search, tags, 404
+   11. WSTG mind map page
+   12. Scrollbars
+   13. Reduced motion
+   14. Code colours (Chroma)
+
+  The accent colour (--accent) comes from params.color in the site config
+  and is set in _partials/head.html.
+*/
+
+
+/* ========== 1. Colours and sizes ========== */
+
+:root {
+  --gap: 24px;
+  --content-gap: 20px;
+  --header-height: 60px;
+  --radius: 8px;
+  --sidenav-width: 10rem;
+  --shadow: 0 4px 8px #0000001a, 0 2px 5px 2px #0000000f;
+
+  --theme: rgb(255, 255, 255);
+  --entry: rgb(255, 255, 255);
+  --primary: rgb(30, 30, 30);
+  --secondary: rgb(108, 108, 108);
+  --tertiary: rgb(214, 214, 214);
+  --content: rgb(31, 31, 31);
+  --border: rgb(238, 238, 238);
+  --code-bg: rgb(245, 245, 245);
+  --code-block-bg: rgb(245, 245, 245);
+  --code-fg: rgb(39, 40, 34);
+}
+
+.dark {
+  --theme: rgb(29, 30, 32);
+  --entry: rgb(46, 46, 51);
+  --primary: rgb(218, 218, 219);
+  --secondary: rgb(155, 156, 157);
+  --tertiary: rgb(65, 66, 68);
+  --content: rgb(196, 196, 197);
+  --border: rgb(51, 51, 51);
+  --code-bg: rgb(55, 56, 62);
+  --code-block-bg: rgb(46, 46, 51);
+  --code-fg: rgb(213, 213, 214);
+}
+
+@media screen and (min-width: 1025px) {
+  :root {
+    --sidenav-width: 16rem;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  :root {
+    --gap: 14px;
+  }
+}
+
+
+/* ========== 2. Base elements ========== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  tab-size: 4;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overflow-y: scroll;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  word-break: break-word;
+  color: var(--primary);
+  background: var(--theme);
+}
+
+article,
+footer,
+header,
+main,
+nav,
+table {
+  display: block;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  margin: 1.25rem 0 0.75rem;
+  line-height: 1.2;
+  color: var(--primary);
+}
+
+h1 { font-size: 2.75rem; }
+h2 { font-size: 2.25rem; }
+h3 { font-size: 2rem; }
+h4 { font-size: 1.75rem; }
+h5 { font-size: 1.5rem; }
+
+p {
+  margin: 0;
+  line-height: 1.6rem;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+strong {
+  font-weight: bolder;
+}
+
+hr {
+  height: 0;
+  color: inherit;
+}
+
+sup {
+  position: relative;
+  top: -0.5em;
+  font-size: 75%;
+  line-height: 0;
+  vertical-align: baseline;
+}
+
+code,
+pre {
+  font-family: ui-monospace, SFMono-Regular, Consolas, Liberation Mono, Menlo, monospace;
+  font-size: 1em;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  border-color: inherit;
+  text-indent: 0;
+  overflow-x: auto;
+  word-break: keep-all;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  line-height: 1.15;
+  background: none;
+  border: 0;
+}
+
+button {
+  color: var(--primary);
+  text-transform: none;
+  cursor: pointer;
+  -webkit-appearance: button;
+}
+
+input {
+  border-radius: 0;
+  outline: 0;
+}
+
+input:-webkit-autofill {
+  box-shadow: 0 0 0 50px var(--theme) inset;
+}
+
+::-moz-focus-inner {
+  padding: 0;
+  border-style: none;
+}
+
+::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+
+/* ========== 3. Page layout ========== */
+
+/* body is a grid: top bar, main, footer */
+body {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+/* Centre column (inside main) */
+.container {
+  width: 75%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media screen and (max-width: 959px) {
+  .container {
+    width: 85%;
+  }
+}
+
+@media screen and (max-width: 599px) {
+  .container {
+    width: 90%;
+  }
+}
+
+/* Side panels: fixed on both sides from 960px wide, hidden below */
+.sidenav {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  z-index: 690;
+  display: none;
+  flex-direction: column;
+  width: var(--sidenav-width);
+  overflow: hidden;
+}
+
+.sidenav:hover {
+  overflow-y: auto;
+}
+
+@media (hover: none) {
+  .sidenav {
+    overflow-y: auto;
+  }
+}
+
+@media screen and (min-width: 960px) {
+  .sidenav {
+    display: flex;
+  }
+
+  .header,
+  main {
+    padding-left: var(--sidenav-width);
+    padding-right: var(--sidenav-width);
+  }
+
+  .footer {
+    padding-left: calc(var(--sidenav-width) + 0.5rem);
+    padding-right: calc(var(--sidenav-width) + 0.5rem);
+  }
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 3rem;
+  margin: auto;
+  padding: 0.5rem;
+  font-size: 12px;
+  line-height: 24px;
+  text-align: center;
+  color: var(--secondary);
+}
+
+.footer span {
+  margin-inline: 1px;
+}
+
+.footer span:last-child {
+  white-space: nowrap;
+}
+
+.footer a {
+  border-bottom: 1px solid var(--secondary);
+}
+
+.footer a:hover {
+  color: var(--primary);
+  border-bottom: 1px solid var(--primary);
+}
+
+
+/* ========== 4. Left panel ========== */
+
+.sidenav-left {
+  left: 0;
+  border-right: 1.5px solid;
+}
+
+.dark .sidenav {
+  color: #fff;
+  background-color: #1d1e20;
+}
+
+.sidenav-brand {
+  display: grid;
+  gap: 0.25rem;
+  justify-items: center;
+  margin-top: auto;
+  margin-bottom: auto;
+  text-align: center;
+}
+
+.sidenav-logo {
+  width: 60%;
+  height: auto;
+  border-radius: 30px;
+  box-shadow: var(--shadow);
+}
+
+.sidenav-title {
+  margin: 1.25rem 0 0.75rem;
+  font-size: 2.75rem;
+  font-weight: bold;
+}
+
+/* Accent-coloured double line under the site name */
+.sidenav-divider {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 100%;
+}
+
+.sidenav-divider::before,
+.sidenav-divider::after {
+  content: "";
+  position: absolute;
+  background-color: var(--accent);
+}
+
+.sidenav-divider::before {
+  height: 1px;
+  width: 50px;
+  translate: -20px -1rem;
+}
+
+.sidenav-divider::after {
+  height: 2px;
+  width: 30px;
+  translate: 26px calc(-1rem - 0.5px);
+}
+
+.sidenav-subtitle {
+  font-size: 1rem;
+}
+
+/* Profile links: three icons in the middle of a five-column row */
+.sidenav-links {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2rem;
+  justify-items: center;
+  padding-top: 1rem;
+}
+
+.sidenav-links a:first-child {
+  grid-column-start: 2;
+}
+
+.sidenav-links .icon {
+  font-size: 1.5rem;
+}
+
+
+/* ========== 5. Right panel: page outline ========== */
+
+.sidenav-right {
+  right: 0;
+  color: #000;
+  background-color: #fff;
+}
+
+/* Links are added by main.js, one per h1/h2 */
+.outline {
+  display: flex;
+  flex-direction: column;
+  margin-top: auto;
+  margin-bottom: auto;
+  color: #a5a5a5;
+}
+
+.outline a {
+  margin-top: 0.25rem;
+  padding-left: 0.5rem;
+  font-weight: 500;
+  border-left-width: 1.5px;
+}
+
+.outline a.active {
+  color: #000;
+  border-left-style: solid;
+  border-color: var(--accent);
+}
+
+.dark .outline a.active {
+  color: #fff;
+}
+
+
+/* ========== 6. Top bar ========== */
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-inline: auto;
+  line-height: var(--header-height);
+}
+
+.nav a {
+  display: block;
+}
+
+.logo,
+#menu {
+  display: flex;
+  margin: auto var(--gap);
+}
+
+.logo {
+  flex-wrap: inherit;
+}
+
+.logo a {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.logo-switches {
+  display: inline-flex;
+  flex-wrap: inherit;
+  margin: auto 4px;
+}
+
+.nav-separator {
+  display: inline-flex;
+  margin: auto 4px;
+}
+
+#theme-toggle {
+  margin: auto 4px;
+  font-size: 26px;
+}
+
+#theme-toggle:focus {
+  outline: 0;
+}
+
+.dark #moon {
+  display: none;
+  vertical-align: middle;
+}
+
+body:not(.dark) #sun {
+  display: none;
+}
+
+#menu {
+  list-style: none;
+  word-break: keep-all;
+  white-space: nowrap;
+  overflow-x: auto;
+}
+
+#menu li + li {
+  margin-inline-start: var(--gap);
+}
+
+#menu a {
+  font-size: 16px;
+}
+
+#menu .active {
+  font-weight: 500;
+  border-bottom: 1px solid var(--accent);
+}
+
+
+/* ========== 7. Cards and pagination ========== */
+
+/* A card; the whole card is clickable through its .entry-link */
+.post-entry {
+  position: relative;
+  margin-bottom: var(--gap);
+  padding: var(--gap);
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  transition: transform 0.1s;
+}
+
+.dark .post-entry {
+  color: #fff;
+}
+
+.post-entry:active {
+  transform: scale(0.96);
+}
+
+/* Accent line that slides along the left edge on hover */
+.post-entry::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 65%;
+  height: 30%;
+  width: 1px;
+  opacity: 0;
+  background: linear-gradient(transparent, var(--accent), transparent);
+  transition: top, opacity;
+  transition-duration: 500ms;
+  transition-timing-function: ease;
+}
+
+.post-entry:hover::after {
+  top: 35%;
+  opacity: 1;
+}
+
+.entry-header h2 {
+  font-size: 24px;
+  line-height: 1.3;
+}
+
+.entry-content {
+  margin: 8px 0;
+  color: var(--secondary);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.entry-footer {
+  color: var(--secondary);
+  font-size: 13px;
+}
+
+.entry-link {
+  position: absolute;
+  inset: 0;
+}
+
+.post-entry .entry-link {
+  box-shadow: none;
+}
+
+/* Card grid for content pages (home page) */
+.cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.25rem;
+  text-align: center;
+}
+
+.cards .entry-header h2 {
+  margin: 1rem;
+}
+
+.cards .post-entry:last-child {
+  margin-bottom: 0;
+}
+
+/* About page: one column, three from 1280px wide */
+.about-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  text-align: center;
+}
+
+@media screen and (min-width: 1280px) {
+  .about-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.post-content .card-logo {
+  width: 150px;
+  margin: 1rem auto;
+}
+
+/* Previous / next page buttons under a list */
+.pagination {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.pagination a {
+  color: #000;
+  text-align: center;
+}
+
+.pagination .prev {
+  grid-column-start: 1;
+}
+
+.pagination .next {
+  grid-column-start: 2;
+}
+
+
+/* ========== 8. Page content ========== */
+
+.page-header,
+.post-header {
+  margin: 24px auto var(--content-gap) auto;
+}
+
+.page-header h1,
+.post-title {
+  font-size: 40px;
+}
+
+.post-title {
+  margin-bottom: 2px;
+}
+
+.post-description {
+  margin-top: 10px;
+  margin-bottom: 5px;
+}
+
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  color: var(--secondary);
+  font-size: 14px;
+}
+
+.post-content {
+  color: var(--content);
+}
+
+.post-content h1 {
+  margin: 40px auto 32px;
+  font-size: 40px;
+}
+
+.post-content h2 {
+  margin: 32px auto 24px;
+  font-size: 32px;
+}
+
+.post-content h3,
+.post-content h4,
+.post-content h5 {
+  margin: 24px 0 16px;
+}
+
+.post-content h3 { font-size: 24px; }
+.post-content h4 { font-size: 16px; }
+.post-content h5 { font-size: 14px; }
+
+.post-content a {
+  box-shadow: 0 1px 0;
+}
+
+.post-content ol,
+.post-content p,
+.post-content ul {
+  margin-bottom: var(--content-gap);
+}
+
+.post-content ol,
+.post-content ul {
+  padding-inline-start: 20px;
+}
+
+.post-content li {
+  margin-top: 5px;
+}
+
+.post-content li p {
+  margin-bottom: 0;
+}
+
+.post-content table {
+  margin-bottom: 32px;
+}
+
+.post-content th,
+.post-content td {
+  min-width: 80px;
+  padding: 12px 8px;
+  line-height: 1.5;
+  border-bottom: 1px solid var(--border);
+}
+
+.post-content th {
+  font-size: 14px;
+  text-align: start;
+}
+
+.post-content blockquote {
+  margin: 20px 0;
+  padding: 0 14px;
+  border-inline-start: 3px solid var(--primary);
+}
+
+.post-content hr {
+  height: 2px;
+  margin: 30px 0;
+  background: var(--tertiary);
+  border: 0;
+}
+
+.post-content img {
+  margin: 1rem 0;
+  border-radius: 4px;
+}
+
+.post-footer {
+  margin-top: 56px;
+}
+
+/* "#" link shown next to a heading on hover */
+h1:hover .anchor,
+h2:hover .anchor,
+h3:hover .anchor,
+h4:hover .anchor,
+h5:hover .anchor {
+  display: inline-flex;
+  margin-inline-start: 8px;
+  color: var(--secondary);
+  font-weight: 500;
+  user-select: none;
+}
+
+.text-center {
+  text-align: center;
+}
+
+
+/* ========== 9. Code ========== */
+
+code {
+  direction: ltr;
+}
+
+.post-content code {
+  margin: auto 4px;
+  padding: 4px 6px;
+  font-size: 0.78em;
+  line-height: 1.5;
+  background: var(--code-bg);
+  border-radius: 2px;
+}
+
+.post-content a code {
+  margin: auto 0;
+  border-radius: 0;
+  box-shadow: 0 -1px 0 var(--primary) inset;
+}
+
+.post-content td code:only-child {
+  margin: auto 0;
+}
+
+/* Code blocks: <div class="highlight"><pre><code> from Hugo */
+div.highlight,
+pre {
+  position: relative;
+}
+
+.post-content .highlight {
+  margin: 10px auto;
+  background: var(--code-block-bg);
+  border-radius: var(--radius);
+  direction: ltr;
+}
+
+.post-content li > .highlight {
+  margin-inline-end: 0;
+}
+
+.post-content ul pre {
+  margin-inline-start: calc(var(--gap) * -2);
+}
+
+.post-content .highlight pre {
+  margin: 0;
+}
+
+.post-content pre code {
+  display: block;
+  margin: auto 0;
+  padding: 10px;
+  color: var(--code-fg);
+  background: var(--code-block-bg);
+  border-radius: var(--radius);
+  overflow-x: auto;
+  word-break: break-all;
+}
+
+/* "copy" button added by copy-code.js */
+.copy-code {
+  display: none;
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  padding: 0 5px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  background: rgba(78, 78, 78, 0.8);
+  border-radius: var(--radius);
+  user-select: none;
+}
+
+div.highlight:hover .copy-code,
+pre:hover .copy-code {
+  display: block;
+}
+
+
+/* ========== 10. Search, tags, 404 ========== */
+
+#searchbox input {
+  width: 100%;
+  padding: 4px 10px;
+  color: var(--primary);
+  font-weight: bold;
+  border: 2px solid var(--tertiary);
+  border-radius: var(--radius);
+}
+
+#searchbox input:focus {
+  border-color: var(--secondary);
+}
+
+#searchResults {
+  width: 100%;
+  margin: 10px 0;
+}
+
+/* Results are .post-entry cards, flatter than list cards */
+#searchResults li {
+  position: relative;
+  margin: 10px 0;
+  padding: 10px;
+  font-weight: 500;
+  list-style: none;
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+
+#searchResults li:active {
+  transition: transform 0.1s;
+  transform: scale(0.98);
+}
+
+#searchResults a {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+#searchResults .focus {
+  transform: scale(0.98);
+  border: 2px solid var(--tertiary);
+}
+
+.terms-tags li {
+  display: inline-block;
+  margin: 10px;
+  font-weight: 500;
+}
+
+.terms-tags a {
+  display: block;
+  padding: 3px 10px;
+  background: var(--tertiary);
+  border-radius: 6px;
+  transition: transform 0.1s;
+}
+
+.terms-tags a:active {
+  transform: scale(0.96);
+}
+
+.not-found {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 80%;
+  font-size: 160px;
+  font-weight: 700;
+}
+
+
+/* ========== 11. WSTG mind map page ========== */
+
+.wstg-map {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #b9b9b9;
+  border-radius: 30px;
+}
+
+.wstg-map-links {
+  position: absolute;
+  top: 1%;
+  right: 3%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.post-content .wstg-map a {
+  box-shadow: none;
+}
+
+.wstg-map-viewer {
+  max-width: 100%;
+  max-height: 75vh;
+  overflow: scroll;
+  overscroll-behavior: none;
+  scrollbar-width: none;
+}
+
+.wstg-map-viewer::-webkit-scrollbar {
+  display: none;
+}
+
+.post-content .wstg-map-viewer img {
+  max-width: initial;
+}
+
+
+/* ========== 12. Scrollbars (Chrome, Edge, Safari) ========== */
+
+::-webkit-scrollbar-track {
+  background: none;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--tertiary);
+  border: 5px solid var(--theme);
+  border-radius: var(--radius);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--secondary);
+}
+
+::-webkit-scrollbar:not(.highlighttable, .highlight table, .gist .highlight) {
+  background: var(--theme);
+}
+
+.post-content :not(table) ::-webkit-scrollbar-thumb {
+  border: 2px solid var(--code-block-bg);
+  background: rgb(113, 113, 117);
+}
+
+.post-content :not(table) ::-webkit-scrollbar-thumb:hover {
+  background: rgb(163, 163, 165);
+}
+
+.post-content table::-webkit-scrollbar-thumb {
+  border-width: 2px;
+}
+
+@media screen and (min-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 19px;
+    height: 11px;
+  }
+}
+
+
+/* ========== 13. Reduced motion ========== */
+
+@media (prefers-reduced-motion) {
+  .terms-tags a:active,
+  .post-entry:active,
+  #searchResults .focus,
+  #searchResults li:active {
+    transform: none;
+  }
+}
+
+
+/* ========== 14. Code colours (Chroma) ==========
+   Generated with: hugo gen chromastyles --style=monokailight / --style=monokai
+   Kept: token colours only (background and plain text come from
+   --code-block-bg and --code-fg). Comments use a softer colour in both modes.
+*/
+
+/* Light mode: monokailight (its #111 "plain name" colours are left to --code-fg) */
+.chroma .k { color:#00a8c8 }
+.chroma .kc { color:#00a8c8 }
+.chroma .kd { color:#00a8c8 }
+.chroma .kn { color:#f92672 }
+.chroma .kp { color:#00a8c8 }
+.chroma .kr { color:#00a8c8 }
+.chroma .kt { color:#00a8c8 }
+.chroma .na { color:#75af00 }
+.chroma .nc { color:#75af00 }
+.chroma .no { color:#00a8c8 }
+.chroma .nd { color:#75af00 }
+.chroma .ne { color:#75af00 }
+.chroma .nx { color:#75af00 }
+.chroma .nt { color:#f92672 }
+.chroma .nf { color:#75af00 }
+.chroma .fm { color:#75af00 }
+.chroma .l { color:#ae81ff }
+.chroma .ld { color:#d88200 }
+.chroma .s { color:#d88200 }
+.chroma .sa { color:#d88200 }
+.chroma .sb { color:#d88200 }
+.chroma .sc { color:#d88200 }
+.chroma .dl { color:#d88200 }
+.chroma .sd { color:#d88200 }
+.chroma .s2 { color:#d88200 }
+.chroma .se { color:#8045ff }
+.chroma .sh { color:#d88200 }
+.chroma .si { color:#d88200 }
+.chroma .sx { color:#d88200 }
+.chroma .sr { color:#d88200 }
+.chroma .s1 { color:#d88200 }
+.chroma .ss { color:#d88200 }
+.chroma .m { color:#ae81ff }
+.chroma .mb { color:#ae81ff }
+.chroma .mf { color:#ae81ff }
+.chroma .mh { color:#ae81ff }
+.chroma .mi { color:#ae81ff }
+.chroma .il { color:#ae81ff }
+.chroma .mo { color:#ae81ff }
+.chroma .o { color:#f92672 }
+.chroma .ow { color:#f92672 }
+.chroma .or { color:#f92672 }
+.chroma .ge { font-style:italic }
+.chroma .gs { font-weight:bold }
+
+.chroma .c, .chroma .ch, .chroma .cm, .chroma .c1, .chroma .cs, .chroma .cp, .chroma .cpf { color: #7a7a7a }
+
+/* Dark mode: monokai */
+.dark .chroma .k { color:#66d9ef }
+.dark .chroma .kc { color:#66d9ef }
+.dark .chroma .kd { color:#66d9ef }
+.dark .chroma .kn { color:#f92672 }
+.dark .chroma .kp { color:#66d9ef }
+.dark .chroma .kr { color:#66d9ef }
+.dark .chroma .kt { color:#66d9ef }
+.dark .chroma .na { color:#a6e22e }
+.dark .chroma .nc { color:#a6e22e }
+.dark .chroma .no { color:#66d9ef }
+.dark .chroma .nd { color:#a6e22e }
+.dark .chroma .ne { color:#a6e22e }
+.dark .chroma .nx { color:#a6e22e }
+.dark .chroma .nt { color:#f92672 }
+.dark .chroma .nf { color:#a6e22e }
+.dark .chroma .fm { color:#a6e22e }
+.dark .chroma .l { color:#ae81ff }
+.dark .chroma .ld { color:#e6db74 }
+.dark .chroma .s { color:#e6db74 }
+.dark .chroma .sa { color:#e6db74 }
+.dark .chroma .sb { color:#e6db74 }
+.dark .chroma .sc { color:#e6db74 }
+.dark .chroma .dl { color:#e6db74 }
+.dark .chroma .sd { color:#e6db74 }
+.dark .chroma .s2 { color:#e6db74 }
+.dark .chroma .se { color:#ae81ff }
+.dark .chroma .sh { color:#e6db74 }
+.dark .chroma .si { color:#e6db74 }
+.dark .chroma .sx { color:#e6db74 }
+.dark .chroma .sr { color:#e6db74 }
+.dark .chroma .s1 { color:#e6db74 }
+.dark .chroma .ss { color:#e6db74 }
+.dark .chroma .m { color:#ae81ff }
+.dark .chroma .mb { color:#ae81ff }
+.dark .chroma .mf { color:#ae81ff }
+.dark .chroma .mh { color:#ae81ff }
+.dark .chroma .mi { color:#ae81ff }
+.dark .chroma .il { color:#ae81ff }
+.dark .chroma .mo { color:#ae81ff }
+.dark .chroma .o { color:#f92672 }
+.dark .chroma .ow { color:#f92672 }
+.dark .chroma .or { color:#f92672 }
+.dark .chroma .gd { color:#f92672 }
+.dark .chroma .ge { font-style:italic }
+.dark .chroma .gi { color:#a6e22e }
+.dark .chroma .gs { font-weight:bold }
+.dark .chroma .gu { color:#75715e }
+.dark .chroma .c, .dark .chroma .ch, .dark .chroma .cm, .dark .chroma .c1, .dark .chroma .cs, .dark .chroma .cp, .dark .chroma .cpf { color: #b6b18b }

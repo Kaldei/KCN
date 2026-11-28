@@ -24,7 +24,7 @@
 {{- $paginator := .Paginate $pages }}
 
 {{- range $paginator.Pages }}
-<article class="shadow-1 rounded-3 post-entry{{ if $.Data.Term }} tag-entry{{ end }}">
+<article class="post-entry">
   <header class="entry-header">
     <h2 id="{{ .Title }}">{{ .Title }}</h2>
   </header>
@@ -40,12 +40,12 @@
 
 {{- if gt $paginator.TotalPages 1 }}
 <footer class="page-footer">
-  <nav class="grix xs2 gutter-xs5">
+  <nav class="pagination">
     {{- with $paginator.Prev }}
-    <a class="pos-xs1 shadow-1 rounded-3 white text-center post-entry prev" href="{{ .URL | absURL }}">«&nbsp;Prev&nbsp;</a>
+    <a class="post-entry prev" href="{{ .URL | absURL }}">«&nbsp;Prev&nbsp;</a>
     {{- end }}
     {{- with $paginator.Next }}
-    <a class="pos-xs2 shadow-1 rounded-3 white text-center post-entry next" href="{{ .URL | absURL }}">Next&nbsp;&nbsp;»</a>
+    <a class="post-entry next" href="{{ .URL | absURL }}">Next&nbsp;&nbsp;»</a>
     {{- end }}
   </nav>
 </footer>

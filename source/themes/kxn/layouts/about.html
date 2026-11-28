@@ -42,16 +42,15 @@
 
   <div class="post-content">
     {{- partial "anchored-headings.html" $body }}
-    <div class="grix xs1 lg3 gutter-xs5 text-center">
+    <div class="about-cards">
       {{- range $cards }}
-      <div class="shadow-1 rounded-3 post-entry">
-        <img src="/images/{{ .img }}" style="width:150px; max-width:auto; margin-left:auto; margin-right:auto;"
-          alt="{{ .title }} logo" />
+      <div class="post-entry">
+        <img class="card-logo" src="/images/{{ .img }}" alt="{{ .title }} logo" />
         <header class="entry-header">
           <h3>{{ .title }}</h3>
         </header>
         <div class="entry-content">{{ .text }}</div>
-        <a class="entry-link shadow-0" href="{{ .url }}" target="_blank" rel="noopener" aria-label="{{ .title }}"></a>
+        <a class="entry-link" href="{{ .url }}" target="_blank" rel="noopener" aria-label="{{ .title }}"></a>
       </div>
       {{- end }}
     </div>
