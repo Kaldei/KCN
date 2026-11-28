@@ -23,11 +23,35 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     });
 });
 
-// --- Light / dark toggle --- //
-document.getElementById('theme-toggle').addEventListener('click', () => {
-    const dark = document.body.classList.toggle('dark');
-    localStorage.setItem('pref-theme', dark ? 'dark' : 'light');
-});
+// --- Theme toggle: cycles system -> dark -> light --- //
+// The mode is set before first paint by _partials/theme-init.html.
+(function themeToggle() {
+    const button = document.getElementById('theme-toggle');
+    const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const labels = { auto: 'Theme: system', dark: 'Theme: dark', light: 'Theme: light' };
+    const next = { auto: 'dark', dark: 'light', light: 'auto' };
+
+    function apply(mode) {
+        document.body.dataset.theme = mode;
+        document.body.classList.toggle('dark', mode === 'dark' || (mode === 'auto' && systemDark.matches));
+        if (button) button.title = `${labels[mode]} (Alt + T)`;
+        // Lets pages react to theme changes (e.g. the WSTG map picks its image)
+        document.dispatchEvent(new CustomEvent('themechange'));
+    }
+
+    apply(document.body.dataset.theme || 'auto');
+
+    // Follow the OS while in system mode
+    systemDark.addEventListener('change', () => {
+        if (document.body.dataset.theme === 'auto') apply('auto');
+    });
+
+    if (button) button.addEventListener('click', () => {
+        const mode = next[document.body.dataset.theme] || 'auto';
+        localStorage.setItem('pref-theme', mode);
+        apply(mode);
+    });
+})();
 
 // --- Page outline (port of Axentix ScrollSpy, auto mode) --- //
 (function scrollspy() {

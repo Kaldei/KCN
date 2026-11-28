@@ -476,13 +476,16 @@ body {
   outline: 0;
 }
 
-.dark #moon {
+/* The icon shows the chosen mode: system, dark (moon) or light (sun) */
+#theme-toggle svg {
   display: none;
   vertical-align: middle;
 }
 
-body:not(.dark) #sun {
-  display: none;
+body[data-theme="auto"] #system,
+body[data-theme="dark"] #moon,
+body[data-theme="light"] #sun {
+  display: inline;
 }
 
 #menu {

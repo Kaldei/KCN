@@ -1,10 +1,10 @@
-{{- /* Apply the saved or system color theme before first paint. defaultTheme: auto | light | dark */}}
+{{- /* Apply the saved or system color theme before first paint. defaultTheme: auto | light | dark
+     localStorage["pref-theme"] holds the visitor's choice (auto, light or dark); body[data-theme] holds the active mode. */}}
 <script>
     (function () {
-        var pref = localStorage.getItem("pref-theme");
-        var def = {{ site.Params.defaultTheme | default "auto" }};
-        var dark = pref ? pref === "dark"
-            : def === "dark" || (def !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        var mode = localStorage.getItem("pref-theme") || {{ site.Params.defaultTheme | default "auto" }};
+        var dark = mode === "dark" || (mode !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.body.dataset.theme = mode === "light" || mode === "dark" ? mode : "auto";
         if (dark) document.body.classList.add("dark");
     })();
 </script>
