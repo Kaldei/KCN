@@ -26,7 +26,7 @@ tags:
 
 #### WINPEAS Output
 
-````
+````text
 WiseBootAssistant(WiseCleaner.com - Wise Boot Assistant)[C:\Program Files (x86)\Wise\Wise Care 365\BootTime.exe] - Auto - Running - No quotes and Space detected YOU CAN MODIFY THIS SERVICE: AllAccess
 ````
 

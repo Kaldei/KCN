@@ -48,7 +48,7 @@ tags:
 
 **Example:**
 
-````
+````yara
 rule myRule {
 	/* Infos */
 	meta:
