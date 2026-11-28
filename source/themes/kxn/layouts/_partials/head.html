@@ -14,9 +14,9 @@
 <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ if or .IsPage .IsSection }}{{ .Summary | default (printf "%s - %s" .Title site.Title) }}{{ end }}{{ end }}">
 <link rel="canonical" href="{{ .Permalink }}">
 
-{{- /* Styles: PaperMod subset, then Axentix subset, then site overrides (order matters) */}}
+{{- /* Styles: PaperMod subset, Axentix subset, code colours, then site overrides (order matters) */}}
 {{- $custom := resources.Get "custom.scss" | resources.ExecuteAsTemplate "custom.scss" . | css.Sass (dict "transpiler" "dartsass") }}
-{{- $css := slice (resources.Get "css/papermod.css") (resources.Get "css/axentix.css") $custom | resources.Concat "assets/css/style.css" | minify | fingerprint }}
+{{- $css := slice (resources.Get "css/papermod.css") (resources.Get "css/axentix.css") (resources.Get "css/chroma.css") $custom | resources.Concat "assets/css/style.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" crossorigin="anonymous">
 
 {{- /* Search page only */}}
@@ -25,13 +25,6 @@
 {{- $fastsearch := resources.Get "js/fastsearch.js" | js.Build (dict "params" (dict "fuseOpts" site.Params.fuseOpts)) }}
 {{- $search := slice (resources.Get "js/fuse.basic.min.js") $fastsearch | resources.Concat "assets/js/search.js" | minify | fingerprint }}
 <script defer crossorigin="anonymous" src="{{ $search.RelPermalink }}" integrity="{{ $search.Data.Integrity }}"></script>
-{{- end }}
-
-{{- /* Code highlighting on regular pages */}}
-{{- if and .IsPage (ne .Layout "search") }}
-{{- $hljs := resources.Get "js/highlight.min.js" | fingerprint }}
-<script defer crossorigin="anonymous" src="{{ $hljs.RelPermalink }}" integrity="{{ $hljs.Data.Integrity }}"
-    onload="hljs.initHighlightingOnLoad();"></script>
 {{- end }}
 
 <link rel="icon" href="{{ site.Params.assets.favicon | default "favicon.ico" | absURL }}">
