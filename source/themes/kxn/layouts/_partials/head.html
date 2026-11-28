@@ -1,0 +1,70 @@
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+{{- if hugo.IsProduction | or (eq site.Params.env "production") }}
+<meta name="robots" content="index, follow">
+{{- else }}
+<meta name="robots" content="noindex, nofollow">
+{{- end }}
+
+<title>{{ if not .IsHome }}{{ with .Title }}{{ . }} | {{ end }}{{ end }}{{ site.Title }}</title>
+{{- if not .IsHome }}
+<meta name="keywords" content="{{ delimit (.Params.keywords | default .Params.tags | default slice) ", " }}">
+{{- end }}
+<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ if or .IsPage .IsSection }}{{ .Summary | default (printf "%s - %s" .Title site.Title) }}{{ end }}{{ end }}">
+<link rel="canonical" href="{{ .Permalink }}">
+
+{{- /* Styles: PaperMod subset, then Axentix subset, then site overrides (order matters) */}}
+{{- $custom := resources.Get "custom.scss" | resources.ExecuteAsTemplate "custom.scss" . | css.Sass (dict "transpiler" "dartsass") }}
+{{- $css := slice (resources.Get "css/papermod.css") (resources.Get "css/axentix.css") $custom | resources.Concat "assets/css/style.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" crossorigin="anonymous">
+
+{{- /* Search page only */}}
+{{- if eq .Layout "search" }}
+<link crossorigin="anonymous" rel="preload" as="fetch" href="../index.json">
+{{- $fastsearch := resources.Get "js/fastsearch.js" | js.Build (dict "params" (dict "fuseOpts" site.Params.fuseOpts)) }}
+{{- $search := slice (resources.Get "js/fuse.basic.min.js") $fastsearch | resources.Concat "assets/js/search.js" | minify | fingerprint }}
+<script defer crossorigin="anonymous" src="{{ $search.RelPermalink }}" integrity="{{ $search.Data.Integrity }}"></script>
+{{- end }}
+
+{{- /* Code highlighting on regular pages */}}
+{{- if and .IsPage (ne .Layout "search") }}
+{{- $hljs := resources.Get "js/highlight.min.js" | fingerprint }}
+<script defer crossorigin="anonymous" src="{{ $hljs.RelPermalink }}" integrity="{{ $hljs.Data.Integrity }}"
+    onload="hljs.initHighlightingOnLoad();"></script>
+{{- end }}
+
+<link rel="icon" href="{{ site.Params.assets.favicon | default "favicon.ico" | absURL }}">
+<meta name="theme-color" content="#2e2e33">
+
+{{- range .AlternativeOutputFormats }}
+<link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink | safeURL }}">
+{{- end }}
+
+<noscript>
+    <style>
+        #theme-toggle {
+            display: none;
+        }
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --hljs-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+            }
+        }
+    </style>
+</noscript>
+
+{{- if hugo.IsProduction | or (eq site.Params.env "production") }}
+{{- partial "opengraph.html" . }}
+{{- partial "twitter_cards.html" . }}
+{{- end }}

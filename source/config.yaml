@@ -1,9 +1,10 @@
 title: KCN
 baseURL: 'https://security.kaldei.xyz/'
 canonifyURLs: true
-languageCode: en-us
-theme: PaperMod
-paginate: 15
+locale: en-us
+theme: kxn
+pagination:
+  pagerSize: 15
 
 
 params:
@@ -66,3 +67,8 @@ menu:
       weight: 6
       identifier: about
       url: /about/
+
+# Hugo >= 0.150 blocks .html files in content/ by default (_index.html, about.html, ...)
+security:
+  allowContent:
+    - ".*"

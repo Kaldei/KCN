@@ -1,0 +1,54 @@
+{{- define "main" }}
+
+{{- if and (not .IsHome) .Title }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}
+  <div class="post-description">
+    {{ . | markdownify }}
+  </div>
+  {{- end }}
+</header>
+{{- end }}
+
+{{- with .Content }}
+<div class="post-content">
+  {{- partial "anchored-headings.html" . }}
+</div>
+{{- end }}
+
+{{- $pages := union .RegularPages .Sections }}
+{{- if .IsHome }}
+{{- $pages = where site.RegularPages "Type" "in" site.Params.mainSections }}
+{{- end }}
+{{- $paginator := .Paginate $pages }}
+
+{{- range $paginator.Pages }}
+<article class="shadow-1 rounded-3 post-entry{{ if $.Data.Term }} tag-entry{{ end }}">
+  <header class="entry-header">
+    <h2 id="{{ .Title }}">{{ .Title }}</h2>
+  </header>
+  {{- if ne (.Param "hideSummary") true }}
+  <div class="entry-content">
+    <p>{{ .Summary | plainify | htmlUnescape }}{{ if .Truncated }}...{{ end }}</p>
+  </div>
+  {{- end }}
+  <footer class="entry-footer"></footer>
+  <a class="entry-link" aria-label="post link to {{ .Title | plainify }}" href="{{ .Permalink }}"></a>
+</article>
+{{- end }}
+
+{{- if gt $paginator.TotalPages 1 }}
+<footer class="page-footer">
+  <nav class="grix xs2 gutter-xs5">
+    {{- with $paginator.Prev }}
+    <a class="pos-xs1 shadow-1 rounded-3 white text-center post-entry prev" href="{{ .URL | absURL }}">«&nbsp;Prev&nbsp;</a>
+    {{- end }}
+    {{- with $paginator.Next }}
+    <a class="pos-xs2 shadow-1 rounded-3 white text-center post-entry next" href="{{ .URL | absURL }}">Next&nbsp;&nbsp;»</a>
+    {{- end }}
+  </nav>
+</footer>
+{{- end }}
+
+{{- end }}

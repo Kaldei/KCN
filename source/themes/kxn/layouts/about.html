@@ -1,0 +1,62 @@
+{{- /*
+  Shared "About" page. A content file only needs front matter:
+    ---
+    title: About
+    layout: about
+    ---
+  Site-specific wording comes from params.acronym and params.topic.
+*/ -}}
+{{- define "main" }}
+{{- $cards := slice
+  (dict "title" "Obsidian" "img" "obsidian.png" "url" "https://obsidian.md/"
+    "text" "Obsidian is the tool I use to write my notes (in Markdown). Obsidian allows me, thanks to its embedded notes function, to cut my notes into small pieces that I then integrate into several notes.")
+  (dict "title" "Obsidian Export" "img" "obsidian.png" "url" "https://github.com/zoni/obsidian-export"
+    "text" "Obsidian Export allows me to export my Obsidian Markdown notes into CommonMark format. This is a mandatory step because Hugo does not completely support Obsidian Markdown syntax.")
+  (dict "title" "Hugo" "img" "hugo.png" "url" "https://gohugo.io/"
+    "text" "Hugo is a static website generator. It allows me to generate a website directly from my notes (after converting them with Obsidian Export).")
+  (dict "title" "KXN Theme" "img" "hugo.png" "url" "https://github.com/adityatelange/hugo-PaperMod"
+    "text" "KXN is the small Hugo theme I made for my websites. It manages the navbar, the sidenav, the light and dark themes and the look of the content, which comes from the PaperMod theme.")
+  (dict "title" "Axentix" "img" "axentix.png" "url" "https://useaxentix.com/"
+    "text" "Axentix is an awesome frontend framework made by a friend of mine (by the way, thank you Stallos for the help). The sidenav to the left and the amazing scrollspy to the right come from Axentix <3.")
+  (dict "title" "GitHub Pages" "img" "github.png" "url" "https://pages.github.com/"
+    "text" "Github Pages is the place where the website is hosted. I set up a GitHub Action on my repository which builds (with Hugo) and then deploys the website as soon as there is a new commit.")
+}}
+{{- $body := printf `
+<h2 id="What is this website?">What is this website?</h2>
+<p>
+    %s stands for Kaldei's %s Notes. It is a website where I host my notes about %s and stuff.
+    They are in "Cheat Sheet" format and allow me to quickly recall and reuse tools I've encountered. Could be useful to someone, so I share them :D
+</p>
+<p>
+    Disclaimer! My notes are more or less updated, and most likely contain mistakes or things that might not work. If
+    you find something broken feel free to reach me.
+</p>
+
+<h2 id="How is this site made?">How is this site made?</h2>
+` site.Params.acronym site.Params.topic site.Params.topic }}
+<article class="post-single">
+  <header class="post-header">
+    <h1 class="post-title">{{ .Title }}</h1>
+    <div class="post-meta"></div>
+  </header>
+
+  <div class="post-content">
+    {{- partial "anchored-headings.html" $body }}
+    <div class="grix xs1 lg3 gutter-xs5 text-center">
+      {{- range $cards }}
+      <div class="shadow-1 rounded-3 post-entry">
+        <img src="/images/{{ .img }}" style="width:150px; max-width:auto; margin-left:auto; margin-right:auto;"
+          alt="{{ .title }} logo" />
+        <header class="entry-header">
+          <h3>{{ .title }}</h3>
+        </header>
+        <div class="entry-content">{{ .text }}</div>
+        <a class="entry-link shadow-0" href="{{ .url }}" target="_blank" rel="noopener" aria-label="{{ .title }}"></a>
+      </div>
+      {{- end }}
+    </div>
+  </div>
+
+  <footer class="post-footer"></footer>
+</article>
+{{- end }}

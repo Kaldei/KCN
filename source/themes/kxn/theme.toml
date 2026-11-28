@@ -1,0 +1,4 @@
+name = "kxn"
+license = "MIT"
+description = "Theme for Kaldei's notes sites (KDN, KCN). Styles derived from PaperMod and Axentix (MIT)."
+min_version = "0.146.0"

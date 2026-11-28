@@ -1,0 +1,10 @@
+{{- /* Apply the saved or system color theme before first paint. defaultTheme: auto | light | dark */}}
+<script>
+    (function () {
+        var pref = localStorage.getItem("pref-theme");
+        var def = {{ site.Params.defaultTheme | default "auto" }};
+        var dark = pref ? pref === "dark"
+            : def === "dark" || (def !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.body.classList.add("dark");
+    })();
+</script>
