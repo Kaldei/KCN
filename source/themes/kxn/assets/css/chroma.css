@@ -1,43 +1,45 @@
 /*
   Code block colours for Hugo's Chroma highlighter (classes from
-  layouts/_markup/render-codeblock.html). Token colours from Chroma's
-  "monokai" style (hugo gen chromastyles --style=monokai), which is what the
-  sites showed before. Kept from the site instead: the code background
-  (--hljs-bg), the plain text colour (.post-content pre code) and the
-  lighter comment colour, which reads better on that background.
+  layouts/_markup/render-codeblock.html), generated with
+  hugo gen chromastyles: "monokailight" in light mode, "monokai" in dark mode.
+  Background and plain text colours come from --hljs-bg and --code-fg
+  (papermod.css). Comments use a softer colour than either style so they stand apart
+  from code in both modes.
 */
-.chroma .k { color:#66d9ef }
-.chroma .kc { color:#66d9ef }
-.chroma .kd { color:#66d9ef }
+
+/* Light mode: monokailight (its #111 "plain name" colours are left to --code-fg) */
+.chroma .k { color:#00a8c8 }
+.chroma .kc { color:#00a8c8 }
+.chroma .kd { color:#00a8c8 }
 .chroma .kn { color:#f92672 }
-.chroma .kp { color:#66d9ef }
-.chroma .kr { color:#66d9ef }
-.chroma .kt { color:#66d9ef }
-.chroma .na { color:#a6e22e }
-.chroma .nc { color:#a6e22e }
-.chroma .no { color:#66d9ef }
-.chroma .nd { color:#a6e22e }
-.chroma .ne { color:#a6e22e }
-.chroma .nx { color:#a6e22e }
+.chroma .kp { color:#00a8c8 }
+.chroma .kr { color:#00a8c8 }
+.chroma .kt { color:#00a8c8 }
+.chroma .na { color:#75af00 }
+.chroma .nc { color:#75af00 }
+.chroma .no { color:#00a8c8 }
+.chroma .nd { color:#75af00 }
+.chroma .ne { color:#75af00 }
+.chroma .nx { color:#75af00 }
 .chroma .nt { color:#f92672 }
-.chroma .nf { color:#a6e22e }
-.chroma .fm { color:#a6e22e }
+.chroma .nf { color:#75af00 }
+.chroma .fm { color:#75af00 }
 .chroma .l { color:#ae81ff }
-.chroma .ld { color:#e6db74 }
-.chroma .s { color:#e6db74 }
-.chroma .sa { color:#e6db74 }
-.chroma .sb { color:#e6db74 }
-.chroma .sc { color:#e6db74 }
-.chroma .dl { color:#e6db74 }
-.chroma .sd { color:#e6db74 }
-.chroma .s2 { color:#e6db74 }
-.chroma .se { color:#ae81ff }
-.chroma .sh { color:#e6db74 }
-.chroma .si { color:#e6db74 }
-.chroma .sx { color:#e6db74 }
-.chroma .sr { color:#e6db74 }
-.chroma .s1 { color:#e6db74 }
-.chroma .ss { color:#e6db74 }
+.chroma .ld { color:#d88200 }
+.chroma .s { color:#d88200 }
+.chroma .sa { color:#d88200 }
+.chroma .sb { color:#d88200 }
+.chroma .sc { color:#d88200 }
+.chroma .dl { color:#d88200 }
+.chroma .sd { color:#d88200 }
+.chroma .s2 { color:#d88200 }
+.chroma .se { color:#8045ff }
+.chroma .sh { color:#d88200 }
+.chroma .si { color:#d88200 }
+.chroma .sx { color:#d88200 }
+.chroma .sr { color:#d88200 }
+.chroma .s1 { color:#d88200 }
+.chroma .ss { color:#d88200 }
 .chroma .m { color:#ae81ff }
 .chroma .mb { color:#ae81ff }
 .chroma .mf { color:#ae81ff }
@@ -48,9 +50,57 @@
 .chroma .o { color:#f92672 }
 .chroma .ow { color:#f92672 }
 .chroma .or { color:#f92672 }
-.chroma .gd { color:#f92672 }
 .chroma .ge { font-style:italic }
-.chroma .gi { color:#a6e22e }
 .chroma .gs { font-weight:bold }
-.chroma .gu { color:#75715e }
-.chroma .c, .chroma .ch, .chroma .cm, .chroma .c1, .chroma .cs, .chroma .cp, .chroma .cpf { color: #b6b18b }
+
+.chroma .c, .chroma .ch, .chroma .cm, .chroma .c1, .chroma .cs, .chroma .cp, .chroma .cpf { color: #7a7a7a }
+
+/* Dark mode: monokai */
+.dark .chroma .k { color:#66d9ef }
+.dark .chroma .kc { color:#66d9ef }
+.dark .chroma .kd { color:#66d9ef }
+.dark .chroma .kn { color:#f92672 }
+.dark .chroma .kp { color:#66d9ef }
+.dark .chroma .kr { color:#66d9ef }
+.dark .chroma .kt { color:#66d9ef }
+.dark .chroma .na { color:#a6e22e }
+.dark .chroma .nc { color:#a6e22e }
+.dark .chroma .no { color:#66d9ef }
+.dark .chroma .nd { color:#a6e22e }
+.dark .chroma .ne { color:#a6e22e }
+.dark .chroma .nx { color:#a6e22e }
+.dark .chroma .nt { color:#f92672 }
+.dark .chroma .nf { color:#a6e22e }
+.dark .chroma .fm { color:#a6e22e }
+.dark .chroma .l { color:#ae81ff }
+.dark .chroma .ld { color:#e6db74 }
+.dark .chroma .s { color:#e6db74 }
+.dark .chroma .sa { color:#e6db74 }
+.dark .chroma .sb { color:#e6db74 }
+.dark .chroma .sc { color:#e6db74 }
+.dark .chroma .dl { color:#e6db74 }
+.dark .chroma .sd { color:#e6db74 }
+.dark .chroma .s2 { color:#e6db74 }
+.dark .chroma .se { color:#ae81ff }
+.dark .chroma .sh { color:#e6db74 }
+.dark .chroma .si { color:#e6db74 }
+.dark .chroma .sx { color:#e6db74 }
+.dark .chroma .sr { color:#e6db74 }
+.dark .chroma .s1 { color:#e6db74 }
+.dark .chroma .ss { color:#e6db74 }
+.dark .chroma .m { color:#ae81ff }
+.dark .chroma .mb { color:#ae81ff }
+.dark .chroma .mf { color:#ae81ff }
+.dark .chroma .mh { color:#ae81ff }
+.dark .chroma .mi { color:#ae81ff }
+.dark .chroma .il { color:#ae81ff }
+.dark .chroma .mo { color:#ae81ff }
+.dark .chroma .o { color:#f92672 }
+.dark .chroma .ow { color:#f92672 }
+.dark .chroma .or { color:#f92672 }
+.dark .chroma .gd { color:#f92672 }
+.dark .chroma .ge { font-style:italic }
+.dark .chroma .gi { color:#a6e22e }
+.dark .chroma .gs { font-weight:bold }
+.dark .chroma .gu { color:#75715e }
+.dark .chroma .c, .dark .chroma .ch, .dark .chroma .cm, .dark .chroma .c1, .dark .chroma .cs, .dark .chroma .cp, .dark .chroma .cpf { color: #b6b18b }
