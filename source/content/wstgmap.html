@@ -20,7 +20,7 @@ description: "Scroll → and ↓ to explore the Mind Map!"
 
 
 <script>
-    // Show the map matching the current theme, and follow the theme toggle
+    // Show the map matching the current theme, and follow theme changes (toggle or OS)
     function showWstgMap() {
         const theme = document.body.classList.contains("dark") ? "dark" : "light";
         const url = `https://raw.githubusercontent.com/Kaldei/WSTGMindMap/refs/heads/main/WSTG_Map/wstg_map-${theme}.png`;
@@ -28,5 +28,5 @@ description: "Scroll → and ↓ to explore the Mind Map!"
         document.getElementById("wstg_map-fullscreen").href = url;
     }
     showWstgMap();
-    document.getElementById("theme-toggle").addEventListener("click", showWstgMap);
+    document.addEventListener("themechange", showWstgMap);
 </script>
