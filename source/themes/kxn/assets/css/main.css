@@ -254,6 +254,8 @@ body {
   flex-direction: column;
   width: var(--sidenav-width);
   overflow: hidden;
+  color: var(--primary);
+  background-color: var(--theme);
 }
 
 .sidenav:hover {
@@ -320,11 +322,6 @@ body {
 .sidenav-left {
   left: 0;
   border-right: 1.5px solid;
-}
-
-.dark .sidenav {
-  color: #fff;
-  background-color: #1d1e20;
 }
 
 .sidenav-brand {
@@ -405,8 +402,6 @@ body {
 
 .sidenav-right {
   right: 0;
-  color: #000;
-  background-color: #fff;
 }
 
 /* Links are added by main.js, one per h1/h2 */
@@ -415,7 +410,7 @@ body {
   flex-direction: column;
   margin-top: auto;
   margin-bottom: auto;
-  color: #a5a5a5;
+  color: var(--secondary);
 }
 
 .outline a {
@@ -426,13 +421,9 @@ body {
 }
 
 .outline a.active {
-  color: #000;
+  color: var(--primary);
   border-left-style: solid;
   border-color: var(--accent);
-}
-
-.dark .outline a.active {
-  color: #fff;
 }
 
 
@@ -529,10 +520,6 @@ body:not(.dark) #sun {
   transition: transform 0.1s;
 }
 
-.dark .post-entry {
-  color: #fff;
-}
-
 .post-entry:active {
   transform: scale(0.96);
 }
@@ -626,7 +613,6 @@ body:not(.dark) #sun {
 }
 
 .pagination a {
-  color: #000;
   text-align: center;
 }
 
@@ -839,9 +825,9 @@ pre {
   top: 4px;
   right: 4px;
   padding: 0 5px;
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--theme);
   font-size: 14px;
-  background: rgba(78, 78, 78, 0.8);
+  background: var(--secondary);
   border-radius: var(--radius);
   user-select: none;
 }
@@ -938,7 +924,7 @@ pre:hover .copy-code {
 .wstg-map {
   position: relative;
   overflow: hidden;
-  border: 2px solid #b9b9b9;
+  border: 2px solid var(--tertiary);
   border-radius: 30px;
 }
 
@@ -994,11 +980,11 @@ pre:hover .copy-code {
 
 .post-content :not(table) ::-webkit-scrollbar-thumb {
   border: 2px solid var(--code-block-bg);
-  background: rgb(113, 113, 117);
+  background: var(--secondary);
 }
 
 .post-content :not(table) ::-webkit-scrollbar-thumb:hover {
-  background: rgb(163, 163, 165);
+  background: var(--primary);
 }
 
 .post-content table::-webkit-scrollbar-thumb {
