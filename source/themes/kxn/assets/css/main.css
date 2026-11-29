@@ -355,12 +355,12 @@ body[data-theme="light"] #sun {
 
 /* ========== 4. Left panel ========== */
 
-/* Photo and site name, menu below, centred vertically */
+/* Photo and site name, menu below, centred vertically. No dividing line on
+   desktop: white space separates the panel from the content. */
 .sidenav-left {
   left: 0;
   gap: 2rem;
   padding: 2.5rem 0 1.5rem;
-  border-right: 1.5px solid;
 }
 
 /* Small rounded-square photo beside the site name and topic, aligned with the menu text */
@@ -453,6 +453,8 @@ body[data-theme="light"] #sun {
     width: min(var(--sidenav-width), 85vw);
     padding-top: 2rem;
     overflow-y: auto;
+    /* The drawer slides over the content, so it keeps an edge */
+    border-right: 1.5px solid;
     visibility: hidden;
     transform: translateX(-100%);
     transition: transform 0.25s ease, visibility 0s linear 0.25s;
