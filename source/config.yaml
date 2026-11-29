@@ -9,7 +9,7 @@ pagination:
 
 params:
   # Custom variables
-  acronym: KCN
+  sidebarTitle: "Kaldei's" # first line of the sidebar block, above the topic
   topic: Cybersecurity 
   color: "red"
   subtitle: "Personal Cybersecurity cheat sheets, not necessarily up to date."

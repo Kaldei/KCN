@@ -324,7 +324,7 @@ body {
   border-right: 1.5px solid;
 }
 
-/* Small round photo beside the site name and topic, aligned with the menu text */
+/* Small rounded-square photo beside the site name and topic, aligned with the menu text */
 .sidenav-brand {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -350,7 +350,7 @@ body {
   grid-row: span 2;
   width: 40px;
   height: 40px;
-  border-radius: 50%;
+  border-radius: 10px;
   object-fit: cover;
 }
 
