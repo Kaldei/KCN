@@ -12,6 +12,7 @@ params:
   acronym: KCN
   topic: Cybersecurity 
   color: "red"
+  subtitle: "Personal Cybersecurity cheat sheets, not necessarily up to date."
 
   # Parameters
   # env: production # to enable google analytics, opengraph, twitter-cards and schema.
@@ -63,10 +64,6 @@ menu:
       weight: 5
       identifier: search
       url: /search/
-    - name: About
-      weight: 6
-      identifier: about
-      url: /about/
 
 # Hugo >= 0.150 blocks .html files in content/ by default (_index.html, about.html, ...)
 security:
