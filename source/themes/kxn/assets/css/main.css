@@ -412,14 +412,23 @@ body {
   justify-content: space-evenly;
   align-items: center;
   padding-inline: 0.5rem;
-  font-size: 1.5rem;
+  /* Clears the browser link preview shown at the bottom left on hover */
+  padding-bottom: 0.75rem;
+  font-size: 1.2rem;
 }
 
+/* Muted like the menu links, full colour on hover */
 .sidenav-links a,
 #theme-toggle {
   display: inline-flex;
   font-size: inherit;
   line-height: 1;
+  color: var(--secondary);
+}
+
+.sidenav-links a:hover,
+#theme-toggle:hover {
+  color: var(--primary);
 }
 
 /* Theme toggle: the icon shows the chosen mode, system, dark (moon) or light (sun) */
