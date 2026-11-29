@@ -1,12 +1,35 @@
-// Site behaviour: menu scroll memory, smooth anchors, theme toggle
+// Site behaviour: drawer, smooth anchors, theme toggle
 // and the right-hand page outline (scrollspy).
 
-// --- Header menu: remember horizontal scroll position (mobile) --- //
-const menu = document.getElementById('menu');
-if (menu) {
-    menu.scrollLeft = localStorage.getItem('menu-scroll-position');
-    menu.onscroll = () => localStorage.setItem('menu-scroll-position', menu.scrollLeft);
-}
+// --- Drawer: the left panel opens from the top bar button below 960px --- //
+(function drawer() {
+    const button = document.getElementById('menu-toggle');
+    const backdrop = document.getElementById('sidenav-backdrop');
+    const root = document.documentElement;
+    if (!button) return;
+
+    function setOpen(open) {
+        root.classList.toggle('nav-open', open);
+        button.setAttribute('aria-expanded', open);
+    }
+
+    button.addEventListener('click', () => setOpen(!root.classList.contains('nav-open')));
+    if (backdrop) backdrop.addEventListener('click', () => setOpen(false));
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && root.classList.contains('nav-open')) {
+            setOpen(false);
+            button.focus();
+        }
+    });
+    // Leaving the drawer width (rotation, resize) closes it
+    window.matchMedia('(min-width: 960px)').addEventListener('change', (e) => {
+        if (e.matches) setOpen(false);
+    });
+    // Back/forward cache can restore the page with the drawer still open
+    window.addEventListener('pageshow', (e) => {
+        if (e.persisted) setOpen(false);
+    });
+})();
 
 // --- Smooth scrolling for in-page links --- //
 // Bound before the outline links exist, so outline links keep a plain jump (as before).
@@ -112,7 +135,7 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     // A clicked entry stays highlighted until the user scrolls with the wheel
     let clicked = null;
     window.addEventListener('wheel', () => {
-        if (clicked !== null && document.querySelectorAll('.active').length > 2) {
+        if (clicked !== null && container.querySelectorAll('.active').length > 1) {
             links[clicked].classList.remove('active');
             clicked = null;
         }

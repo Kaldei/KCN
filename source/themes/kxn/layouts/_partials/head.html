@@ -36,8 +36,20 @@
 
 <noscript>
     <style>
-        #theme-toggle {
+        #theme-toggle,
+        .menu-toggle {
             display: none;
+        }
+
+        /* Without JS the drawer cannot open: show the left panel above the content instead */
+        @media screen and (max-width: 959px) {
+            .sidenav-left {
+                position: static;
+                width: auto;
+                visibility: visible;
+                transform: none;
+                border-right: 0;
+            }
         }
     </style>
     <style>
