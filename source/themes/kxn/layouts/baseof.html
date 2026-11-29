@@ -44,7 +44,7 @@
 
             <div class="sidenav-links">
                 <a href="https://www.kaldei.xyz/" title="Main Website">
-                    {{- partial "icon.html" (dict "name" "home") -}}
+                    {{- partial "icon.html" (dict "name" (site.Params.mainSiteIcon | default "globe")) -}}
                 </a>
                 <a href="https://github.com/Kaldei" title="GitHub Profile" target="_blank" rel="noopener">
                     {{- partial "icon.html" (dict "name" "github") -}}
