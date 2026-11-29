@@ -1,0 +1,4 @@
+{{- /* Home page subtitle, placed under the title of _index.html: {{< subtitle >}}. Text from params.subtitle. */ -}}
+{{- with site.Params.subtitle }}
+<p class="subtitle">{{ . }}</p>
+{{- end }}

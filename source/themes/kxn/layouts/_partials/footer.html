@@ -1,11 +1,9 @@
+{{- /* Text from params.footer, or params.subtitle when unset. No footer when both are unset. */ -}}
+{{- with site.Params.footer | default site.Params.subtitle }}
 <footer class="footer">
-    <span>{{ site.Title }}</span>
-    <span>
-        is powered by
-        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
-        <a href="{{ "about/" | relURL }}">KXN</a>
-    </span>
+    <span>{{ . }}</span>
 </footer>
+{{- end }}
 
 {{- $js := resources.Get "js/main.js" | minify | fingerprint }}
 <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous"></script>

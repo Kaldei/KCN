@@ -12,7 +12,7 @@
     4. Left panel: photo, site name, menu, profile links, theme toggle, drawer
     5. Right panel: page outline
     6. Top bar (below 960px): site title, drawer button
-    7. Cards (lists, home page, About page) and pagination
+    7. Cards (lists, home page) and pagination
     8. Page content (headings, text, tables, images)
     9. Code (inline code, code blocks, copy button)
    10. Search, tags, 404
@@ -313,23 +313,6 @@ body {
   color: var(--secondary);
 }
 
-.footer span {
-  margin-inline: 1px;
-}
-
-.footer span:last-child {
-  white-space: nowrap;
-}
-
-.footer a {
-  border-bottom: 1px solid var(--secondary);
-}
-
-.footer a:hover {
-  color: var(--primary);
-  border-bottom: 1px solid var(--primary);
-}
-
 
 /* ========== 4. Left panel ========== */
 
@@ -624,23 +607,11 @@ body[data-theme="light"] #sun {
   margin-bottom: 0;
 }
 
-/* About page: one column, three from 1280px wide */
-.about-cards {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.5rem;
+/* Home page subtitle under the title ({{< subtitle >}} shortcode) */
+.post-content .subtitle {
+  margin: -0.5rem 0 1.5rem;
   text-align: center;
-}
-
-@media screen and (min-width: 1280px) {
-  .about-cards {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-.post-content .card-logo {
-  width: 150px;
-  margin: 1rem auto;
+  color: var(--secondary);
 }
 
 /* Previous / next page buttons under a list */
