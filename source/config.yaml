@@ -1,5 +1,5 @@
 title: KCN
-baseURL: 'https://security.kaldei.com/'
+baseURL: 'https://security.kaldei.xyz/'
 canonifyURLs: true
 locale: en-us
 theme: kxn
@@ -10,7 +10,7 @@ pagination:
 params:
   # Custom variables
   sidebarTitle: "Kaldei's" # first line of the sidebar block, above the topic
-  topic: Cybersecurity 
+  topic: Cybersecurity
   color: "red"
   subtitle: "Personal Cybersecurity cheat sheets, not necessarily up to date."
 
