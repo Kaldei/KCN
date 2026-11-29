@@ -8,8 +8,8 @@
   Sections:
     1. Colours and sizes
     2. Base elements
-    3. Page layout (top bar, two side panels, content, footer)
-    4. Left panel: photo, site name, menu, profile links, theme toggle, drawer
+    3. Page layout (top bar, two side panels, content, footer with profile links and theme toggle)
+    4. Left panel: photo, site name, menu, drawer
     5. Right panel: page outline
     6. Top bar (below 960px): site title, drawer button
     7. Cards (lists, home page) and pagination
@@ -294,29 +294,68 @@ body {
   }
 
   .footer {
-    padding-left: calc(var(--sidenav-width) + 0.5rem);
-    padding-right: calc(var(--sidenav-width) + 0.5rem);
+    padding-left: var(--sidenav-width);
+    padding-right: var(--sidenav-width);
   }
 }
 
+/* Footer: text then profile links, centred on one line under the content
+   column (.container); the links wrap below the text on narrow screens */
 .footer {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   width: 100%;
-  min-height: 3rem;
   margin: auto;
-  padding: 0.5rem;
+  padding-block: 2.5rem 1.5rem;
   font-size: 12px;
   line-height: 24px;
   text-align: center;
   color: var(--secondary);
 }
 
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1rem;
+}
+
+/* Muted like the menu links, full colour on hover */
+.footer-links a,
+#theme-toggle {
+  display: inline-flex;
+  font-size: inherit;
+  line-height: 1;
+  color: var(--secondary);
+}
+
+.footer-links a:hover,
+#theme-toggle:hover {
+  color: var(--primary);
+}
+
+/* Theme toggle: the icon shows the chosen mode, system, dark (moon) or light (sun) */
+#theme-toggle svg {
+  display: none;
+}
+
+body[data-theme="auto"] #system,
+body[data-theme="dark"] #moon,
+body[data-theme="light"] #sun {
+  display: inline;
+}
+
 
 /* ========== 4. Left panel ========== */
 
-/* Photo and site name at the top, menu below, profile links at the bottom */
+/* Photo and site name, menu below, centred vertically */
 .sidenav-left {
   left: 0;
   gap: 2rem;
@@ -368,7 +407,7 @@ body {
   color: var(--secondary);
 }
 
-/* Site name and menu as one block, centred vertically above the profile links */
+/* Site name and menu as one block, centred vertically */
 .sidenav-main {
   display: flex;
   flex-direction: column;
@@ -404,42 +443,6 @@ body {
 .sidenav-menu a.active {
   color: var(--primary);
   border-left-color: var(--accent);
-}
-
-/* Profile links and theme toggle, at the bottom */
-.sidenav-links {
-  display: flex;
-  justify-content: space-evenly;
-  align-items: center;
-  padding-inline: 0.5rem;
-  /* Clears the browser link preview shown at the bottom left on hover */
-  padding-bottom: 0.75rem;
-  font-size: 1.2rem;
-}
-
-/* Muted like the menu links, full colour on hover */
-.sidenav-links a,
-#theme-toggle {
-  display: inline-flex;
-  font-size: inherit;
-  line-height: 1;
-  color: var(--secondary);
-}
-
-.sidenav-links a:hover,
-#theme-toggle:hover {
-  color: var(--primary);
-}
-
-/* Theme toggle: the icon shows the chosen mode, system, dark (moon) or light (sun) */
-#theme-toggle svg {
-  display: none;
-}
-
-body[data-theme="auto"] #system,
-body[data-theme="dark"] #moon,
-body[data-theme="light"] #sun {
-  display: inline;
 }
 
 /* Below 960px the panel is a drawer, opened by the top bar button (main.js) */
