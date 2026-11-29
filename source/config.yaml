@@ -1,5 +1,5 @@
 title: KCN
-baseURL: 'https://security.kaldei.xyz/'
+baseURL: 'https://security.kaldei.com/'
 canonifyURLs: true
 locale: en-us
 theme: kxn
